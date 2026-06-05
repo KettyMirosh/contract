@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Протокол разногласий ({{ role }})</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 30px; }
+    h1 { color: #1a202c; }
+    .sub { color: #4a5568; margin-bottom: 25px; }
+    .back { display: inline-block; margin-bottom: 20px; padding: 9px 16px; background: #718096; color: white; border-radius: 6px; text-decoration: none; font-size: 14px; }
+    .dl { display: inline-block; margin-bottom: 20px; margin-left: 10px; padding: 9px 16px; background: #276749; color: white; border-radius: 6px; text-decoration: none; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; background: white; font-size: 13px; }
+    th { background: #2b6cb0; color: white; padding: 10px; text-align: left; }
+    td { padding: 10px; border: 1px solid #cbd5e0; vertical-align: top; }
+    tr:nth-child(even) td { background: #f7fafc; }
+    .num { width: 80px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <a class="back" href="/result">← Назад</a>
+  <a class="dl" href="/download/main">⬇ Скачать .docx</a>
+
+  <h1>Протокол разногласий — {{ role }}</h1>
+  <p class="sub">к договору № {{ meta.number }} от {{ meta.date }}</p>
+
+  {% if data %}
+  <table>
+    <thead>
+      <tr>
+        <th class="num">№ пункта</th>
+        <th>Оригинальная редакция</th>
+        <th>Предлагаемая редакция</th>
+        <th>Комментарий</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in data %}
+      <tr>
+        <td class="num">{{ item.number }}</td>
+        <td>{{ item.original }}</td>
+        <td>{{ item.proposal }}</td>
+        <td>{{ item.comment }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>Спорных пунктов не найдено.</p>
+  {% endif %}
+</body>
+</html>

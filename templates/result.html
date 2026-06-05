@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Результаты анализа</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 40px; }
+    h1 { color: #1a202c; }
+    .meta { color: #4a5568; margin-bottom: 30px; }
+    .cards { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
+    .card { background: white; border-radius: 10px; box-shadow: 0 3px 15px rgba(0,0,0,0.1); padding: 30px; flex: 1; min-width: 220px; text-align: center; }
+    .card h2 { font-size: 16px; color: #2b6cb0; margin-bottom: 15px; }
+    .btn { display: inline-block; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-size: 14px; margin: 6px 4px; }
+    .btn-view { background: #2b6cb0; color: white; }
+    .btn-view:hover { background: #1e4e86; }
+    .btn-dl { background: #276749; color: white; }
+    .btn-dl:hover { background: #1c4532; }
+    .back { display: inline-block; margin-bottom: 25px; padding: 9px 16px; background: #718096; color: white; border-radius: 6px; text-decoration: none; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <a class="back" href="/">← Загрузить другой договор</a>
+  <h1>✅ Анализ завершён</h1>
+  <p class="meta">Договор № {{ meta.number }} от {{ meta.date }}</p>
+
+  <div class="cards">
+    <div class="card">
+      <h2>📋 Протокол разногласий<br>({{ role }})</h2>
+      <a class="btn btn-view" href="/protocol/main">Открыть</a>
+      <a class="btn btn-dl" href="/download/main">⬇ Скачать .docx</a>
+    </div>
+
+    <div class="card">
+      <h2>📋 Встречный протокол<br>({{ opposite_role }})</h2>
+      <a class="btn btn-view" href="/protocol/counter">Открыть</a>
+      <a class="btn btn-dl" href="/download/counter">⬇ Скачать .docx</a>
+    </div>
+
+    <div class="card">
+      <h2>⚖️ Сравнение редакций</h2>
+      <a class="btn btn-view" href="/protocol/comparison">Открыть</a>
+      <a class="btn btn-dl" href="/download/comparison">⬇ Скачать .docx</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Анализ договора</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .container { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 5px 25px rgba(0,0,0,0.1); width: 500px; }
+    h1 { margin-bottom: 25px; color: #1a202c; }
+    label { display: block; margin-bottom: 6px; font-weight: bold; color: #4a5568; }
+    input[type="file"], select { width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #cbd5e0; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    button { padding: 12px; width: 100%; background: #2b6cb0; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 15px; }
+    button:hover { background: #1e4e86; }
+    .note { margin-top: 15px; font-size: 13px; color: #718096; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>📄 Анализ договора</h1>
+  <form action="/upload" method="POST" enctype="multipart/form-data">
+    <label>Загрузить договор (.docx или .pdf)</label>
+    <input type="file" name="contract" accept=".docx,.pdf" required>
+    <label>В чьих интересах анализировать?</label>
+    <select name="role" required>
+      <option value="Заказчик">Заказчик</option>
+      <option value="Исполнитель">Исполнитель</option>
+      <option value="Поставщик">Поставщик</option>
+      <option value="Покупатель">Покупатель</option>
+      <option value="Арендодатель">Арендодатель</option>
+      <option value="Арендатор">Арендатор</option>
+    </select>
+    <button type="submit">⚙️ Проанализировать</button>
+  </form>
+  <p class="note">Анализ может занять 1–3 минуты. Пожалуйста, подождите.</p>
+</div>
+</body>
+</html>
+
+
+
